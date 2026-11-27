@@ -41,9 +41,9 @@ CREATE TABLE stg.SnotelAllRaw
     (Triplet nvarchar(50) NULL, ObsDate nvarchar(20) NULL,
      SweIn nvarchar(50) NULL, SnowDepthIn nvarchar(50) NULL);
 GO
-BULK INSERT stg.SnotelMapAllRaw FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_snotel_map_all.txt'
+BULK INSERT stg.SnotelMapAllRaw FROM 'D:\git\seven-hours\_snotel_map_all.txt'
 WITH (FIELDTERMINATOR='|', ROWTERMINATOR='0x0a', CODEPAGE='65001', DATAFILETYPE='char', TABLOCK);
-BULK INSERT stg.SnotelAllRaw FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_snotel_all.txt'
+BULK INSERT stg.SnotelAllRaw FROM 'D:\git\seven-hours\_snotel_all.txt'
 WITH (FIELDTERMINATOR='|', ROWTERMINATOR='0x0a', CODEPAGE='65001', DATAFILETYPE='char', TABLOCK);
 GO
 

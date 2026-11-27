@@ -21,7 +21,7 @@ CREATE TABLE stg.SnotelCalibRaw
 );
 GO
 BULK INSERT stg.SnotelCalibRaw
-FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_snotel_calib.txt'
+FROM 'D:\git\seven-hours\_snotel_calib.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', DATAFILETYPE = 'char', TABLOCK);
 GO
 

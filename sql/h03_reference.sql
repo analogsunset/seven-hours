@@ -56,7 +56,7 @@ TRUNCATE TABLE stg.ResortCsv;
 GO
 
 BULK INSERT stg.ResortCsv
-FROM 'D:\TFS\JTDEV\python\ski_resort_stats\ski_resort_stats_2026.csv'
+FROM 'D:\git\seven-hours\ski_resort_stats_2026.csv'
 WITH (
     FIRSTROW        = 2,
     FIELDTERMINATOR = '|',

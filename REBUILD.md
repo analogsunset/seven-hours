@@ -45,9 +45,10 @@ generated, never typed. See §10.
 - **SQL Server 2022**, server `NESO2`, database `SKI_RESORT`, Windows
   authentication (`sqlcmd -E`). The database must exist; `h00_reset.sql` drops
   objects, not the database.
-- The project lives at `D:\TFS\JTDEV\python\ski_resort_stats`, a subdirectory
-  of a larger git repository rooted at `D:\TFS\JTDEV`. Absolute paths are baked
-  into the BULK INSERT statements (§12).
+- The project lives at `D:\git\seven-hours`, a clone of
+  `github.com/analogsunset/seven-hours`. The data it reads — `json/` and the
+  `_*.txt` intermediates — sits in the same folder, gitignored. Absolute paths
+  are baked into the BULK INSERT statements (§12).
 - **SIMPLE recovery model.** The hourly load loop depends on it (§4).
 - **Python 3**, standard library only. There are no third-party imports
   anywhere in this project.
@@ -755,21 +756,19 @@ near **15.3 MB** — inside the 16 MB cap, but with little room left.
 
 Recorded, not fixed. Each is a separate decision.
 
-**1. `_hourly.txt` (14 GiB) is committed to git.** So are `_snotel_all.txt`
-(101 MiB), `_snotel_calib.txt` (26 MiB), `_skidays.txt` (81 MiB) and `_full.txt`
-(12 MiB). This is the single biggest obstacle to a clean fresh start.
+**1. Resolved: large intermediates are no longer committed.** In the monorepo
+this project began in, `_hourly.txt` (14 GiB), `_snotel_all.txt`,
+`_snotel_calib.txt`, `_skidays.txt` and `_full.txt` were all tracked. In the
+standalone repo they are covered by `.gitignore` (`_*.txt`, `json/`) and none
+is tracked. They live beside the code but never enter history.
 
-This project is a subdirectory of a larger repository rooted at `D:\TFS\JTDEV`,
-which *does* carry a `.gitignore` — it covers `*.html` and `_hviz.json`, which is
-why the built page and the packed payload are not tracked. It simply does not
-cover the files above, and adding them to it now would not help: they are already
-tracked, so they would need `git rm --cached` as well.
-
-**2. Absolute paths are hardcoded.** `D:\TFS\JTDEV\python\ski_resort_stats\...`
-appears in the `BULK INSERT` statements of `h03_reference.sql`,
-`h04_load_hourly.sql` and `h20_snotel_all.sql`. Server `NESO2` and database
-`SKI_RESORT` are hardcoded in `run_pipeline.py` and every SQL file. The project
-cannot move directories or machines without edits.
+**2. Absolute paths are hardcoded.** `D:\git\seven-hours\...` appears in the
+`BULK INSERT` statements of `h03_reference.sql`, `h04_load_hourly.sql` and
+`h20_snotel_all.sql`, and of the calibration studies `h09_snotel.sql` and
+`h17_calibrate.sql`. Server `NESO2` and database `SKI_RESORT` are hardcoded in
+`run_pipeline.py` and every SQL file. The project cannot move directories or
+machines without edits — which is exactly what the move from
+`D:\TFS\JTDEV\python\ski_resort_stats` required.
 
 **3. `o.BaseDepthFt > 0.25` in the rain-on-snow test.** A bare literal in
 *model* feet — precisely the error the same file warns against 140 lines earlier,

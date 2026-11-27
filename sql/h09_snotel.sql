@@ -51,11 +51,11 @@ CREATE TABLE stg.SnotelDailyRaw
 GO
 
 BULK INSERT stg.SnotelMapRaw
-FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_snotel_map.txt'
+FROM 'D:\git\seven-hours\_snotel_map.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', DATAFILETYPE = 'char', TABLOCK);
 
 BULK INSERT stg.SnotelDailyRaw
-FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_snotel_daily.txt'
+FROM 'D:\git\seven-hours\_snotel_daily.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', DATAFILETYPE = 'char', TABLOCK);
 GO
 

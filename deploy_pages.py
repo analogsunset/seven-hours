@@ -17,8 +17,11 @@ GitHub Pages serves .json and .js gzipped automatically, which is what the
 """
 import io, os, shutil, subprocess, sys
 
-REPO = os.environ.get('SEVEN_HOURS_REPO', r'D:\TFS\seven-hours')
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The repo is this script's own directory. It used to be a separate mirror that
+# publish.py copied source into from a TFS working copy; since the move to
+# D:\git\seven-hours the working copy and the repo are the same folder.
+REPO = os.environ.get('SEVEN_HOURS_REPO', HERE)
 STAGE = os.path.join(REPO, '.pages-build')
 
 
@@ -35,7 +38,7 @@ def main():
     if not os.path.isdir(web):
         raise SystemExit('no web/ -- run:  python run_pipeline.py --web')
     if not os.path.isdir(os.path.join(REPO, '.git')):
-        raise SystemExit('no repo at %s -- run publish.py first' % REPO)
+        raise SystemExit('no git repo at %s' % REPO)
 
     if os.path.isdir(STAGE):
         shutil.rmtree(STAGE)

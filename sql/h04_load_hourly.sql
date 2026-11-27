@@ -21,7 +21,7 @@ TRUNCATE TABLE stg.HourlyRaw;
 GO
 
 BULK INSERT stg.HourlyRaw
-FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_hourly.txt'
+FROM 'D:\git\seven-hours\_hourly.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001',
       TABLOCK, BATCHSIZE = 250000);
 GO
@@ -32,12 +32,12 @@ IF OBJECT_ID('tempdb..#Meta') IS NOT NULL DROP TABLE #Meta;
 CREATE TABLE #Meta (ResortName nvarchar(80), FileName nvarchar(260), RangeStart date,
                     RangeEnd date, HourCount int, Timezone nvarchar(64), UtcOffsetSec int,
                     GridLatitude decimal(9,6), GridLongitude decimal(9,6), GridElevationM decimal(7,1));
-BULK INSERT #Meta FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_hourly_meta.txt'
+BULK INSERT #Meta FROM 'D:\git\seven-hours\_hourly_meta.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
 
 IF OBJECT_ID('tempdb..#Units') IS NOT NULL DROP TABLE #Units;
 CREATE TABLE #Units (ResortName nvarchar(80), VariableName varchar(40), UnitText nvarchar(40));
-BULK INSERT #Units FROM 'D:\TFS\JTDEV\python\ski_resort_stats\_hourly_units.txt'
+BULK INSERT #Units FROM 'D:\git\seven-hours\_hourly_units.txt'
 WITH (FIELDTERMINATOR = '|', ROWTERMINATOR = '0x0a', CODEPAGE = '65001', TABLOCK);
 
 DELETE meteo.SourceFileUnit

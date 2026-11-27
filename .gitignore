@@ -11,6 +11,12 @@ _hmeta.json
 _*.txt
 _export_batch.sql
 
+# Runtime state and probe output. _fetch_state.json is h01_fetch.py's rolling
+# record of spent API budget: it must stay on disk, but it is state, not source.
+_*.json
+*.log
+*.err
+
 # Source data, far too large to version: 431 files, ~15 GiB.
 json/
 
